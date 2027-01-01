@@ -1,0 +1,22 @@
+[package]
+name = "malva-audiod"
+description = "The Malva sound service: output and input devices, volume and mute, which app plays where, through pactl (PipeWire's or PulseAudio's)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "malva-audiod"
+path = "src/main.rs"
+
+[dependencies]
+malva-core.workspace = true
+malva-bus.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+
+[lints]
+workspace = true

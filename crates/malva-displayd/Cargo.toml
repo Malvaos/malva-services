@@ -1,0 +1,25 @@
+[package]
+name = "malva-displayd"
+description = "The Malva display service: screen brightness, dimming, night light, screen layout and the pointer and keyboard settings, on top of logind, sysfs and the compositor's control socket."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "malva-displayd"
+path = "src/main.rs"
+
+[dependencies]
+malva-core.workspace = true
+malva-bus.workspace = true
+malva-comp.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+malva-fakes.workspace = true
+malva-settingsd = { path = "../malva-settingsd" }
+
+[lints]
+workspace = true

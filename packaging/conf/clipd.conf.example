@@ -1,0 +1,29 @@
+# <config>/malva/clipd.conf: the clipboard history. Everything is optional; these are the defaults.
+# Recording is switched on and off with the setting privacy.clipboard-history, not here.
+
+# The programs that read and write the clipboard. Found by themselves: wl-paste/wl-copy on Wayland, then xclip, then xsel.
+# If you name one, give the whole command (split on spaces, run without a shell). The types command prints what the clipboard
+# offers, one type per line; without it secret copies from password managers cannot be recognised. These are the Wayland ones:
+#paste-command = wl-paste --no-newline --type text
+#copy-command = wl-copy
+#types-command = wl-paste --list-types
+
+# How often the clipboard is looked at.
+#poll-ms = 750
+
+# Limits. Pinned entries are exempt.
+#max-entries = 200
+#max-entry-kb = 1024
+#max-total-mb = 8
+#keep-hours = 168
+
+# Keep the history on disk (readable only by you), or only in memory.
+#persist = true
+#history-file = /home/you/.local/state/malva/clipd.history
+
+# Copies that are never recorded: those whose clipboard types include one of these (password managers set them), and those
+# that start with an ignore-prefix. Naming a secret-type replaces the built-in list (x-kde-passwordManagerHint,
+# org.nspasteboard.ConcealedType).
+#secret-type = x-kde-passwordManagerHint
+#secret-type = org.nspasteboard.ConcealedType
+#ignore-prefix = otpauth://

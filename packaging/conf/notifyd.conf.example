@@ -1,0 +1,18 @@
+# <config>/malva/notifyd.conf: how the notification service behaves. Everything is optional; these are the defaults.
+# SIGHUP (systemctl --user reload malva-notifyd) reads this file again.
+
+# Where the panel listens (default: <runtime>/malva/notify.sock).
+#panel-socket = /run/user/1000/malva/notify.sock
+
+# How long a notification stays when the app did not say (milliseconds).
+#default-timeout-ms = 5000
+
+# How many notifications are kept for a panel that is not running yet (the newest ones).
+#max-backlog = 50
+
+# An app that sends more than rate-burst notifications within rate-window-seconds is held back (critical ones always pass).
+#rate-burst = 30
+#rate-window-seconds = 10
+
+# The same notification twice within this many milliseconds is shown once.
+#dedupe-window-ms = 1000

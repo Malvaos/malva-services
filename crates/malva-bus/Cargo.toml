@@ -1,0 +1,18 @@
+[package]
+name = "malva-bus"
+description = "Small helpers over zbus' blocking API for the Malva daemons that talk to system services (state hub, properties, signals)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+malva-core.workspace = true
+zbus = { workspace = true }
+serde.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+
+[lints]
+workspace = true

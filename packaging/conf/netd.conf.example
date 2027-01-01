@@ -1,0 +1,13 @@
+# <config>/malva/netd.conf: Wi-Fi and Ethernet, on NetworkManager. Everything is optional; these are the defaults.
+
+# How often NetworkManager is asked again, in case a signal was missed.
+#poll-seconds = 15
+
+# Access points report their signal every few seconds; refreshes that signals cause are at least this far apart.
+#refresh-gap-ms = 1000
+
+# A connection attempt that has not ended after this long is reported as failed.
+#connect-timeout-seconds = 45
+
+# Only for tests: a bus other than the system bus.
+#bus-address = unix:path=/run/dbus/system_bus_socket

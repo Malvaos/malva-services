@@ -1,0 +1,9 @@
+# <config>/malva/trashd.conf: the trash service. Everything is optional; these are the defaults.
+# How long things stay and how big the trash may get are settings (files.trash-retention-days, files.trash-max-mb), not set here:
+#   malvactl settings set files.trash-retention-days 14
+
+# The trash folder (the freedesktop.org home trash).
+#trash-dir = /home/you/.local/share/Trash
+
+# How often the limits are enforced (also at start and on SIGHUP).
+#purge-interval-minutes = 60

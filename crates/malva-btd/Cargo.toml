@@ -1,0 +1,24 @@
+[package]
+name = "malva-btd"
+description = "The Malva Bluetooth service: adapter and device state, scanning, pairing with a PIN or passkey prompt, connecting, through BlueZ."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "malva-btd"
+path = "src/main.rs"
+
+[dependencies]
+malva-core.workspace = true
+malva-bus.workspace = true
+async-io = "2"
+zbus.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+malva-fakes.workspace = true
+
+[lints]
+workspace = true

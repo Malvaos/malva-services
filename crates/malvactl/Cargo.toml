@@ -1,0 +1,20 @@
+[package]
+name = "malvactl"
+description = "The command line for the Malva session services: look at them, change settings, send a notification, use the clipboard history, search, trash, alarms."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "malvactl"
+path = "src/main.rs"
+
+[dependencies]
+malva-core.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+
+[lints]
+workspace = true

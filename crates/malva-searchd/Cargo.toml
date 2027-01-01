@@ -1,0 +1,20 @@
+[package]
+name = "malva-searchd"
+description = "The Malva search service: a file-name index with ranked search, kept up to date, and off when the privacy setting says so."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "malva-searchd"
+path = "src/main.rs"
+
+[dependencies]
+malva-core.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,26 @@
+[package]
+name = "malva-idled"
+description = "The Malva idle service: dims, blanks, locks and suspends after the idle times in the settings, starts the lock screen, and honours \"stay awake\" requests (video players, the freedesktop ScreenSaver interface, logind idle inhibitors)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "malva-idled"
+path = "src/main.rs"
+
+[dependencies]
+malva-core.workspace = true
+malva-bus.workspace = true
+malva-comp.workspace = true
+zbus.workspace = true
+libc.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+malva-fakes.workspace = true
+malva-settingsd = { path = "../malva-settingsd" }
+
+[lints]
+workspace = true

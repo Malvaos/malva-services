@@ -1,0 +1,15 @@
+[package]
+name = "malva-core"
+description = "What the Malva session services share: paths, the control protocol, the notification wire format, systemd readiness, signals."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+libc.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

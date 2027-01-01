@@ -1,0 +1,15 @@
+# <config>/malva/thumbd.conf: the thumbnail service. Everything is optional; these are the defaults.
+# A change needs `systemctl --user restart malva-thumbd`. Switching thumbnails off is the setting files.thumbnails.
+
+# How many pictures are decoded at the same time.
+#jobs = 2
+
+# Files bigger than this, and pictures with more pixels than this, are refused before they are opened/unpacked.
+#max-source-mb = 128
+#max-megapixels = 100
+
+# Thumbnails of deleted or changed pictures are removed this often (hours; 0 = only by hand with `malvactl thumb clean`).
+#clean-hours = 24
+
+# Also remove thumbnails older than this many days (0 = no limit).
+#keep-days = 0

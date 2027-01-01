@@ -1,0 +1,17 @@
+# <config>/malva/audiod.conf: sound outputs, inputs and the volume of each app, on pactl (PipeWire's pipewire-pulse or
+# PulseAudio). Everything is optional; these are the defaults.
+
+# The program to run (a name looked up in PATH, or a full path; it gets its own arguments from audiod, so no arguments here).
+#pactl = pactl
+
+# A sound server other than the default one (what `pactl --server` takes).
+#pactl-server = unix:/run/user/1000/pulse/native
+
+# How often the sound server is asked again, in case an event was missed.
+#poll-seconds = 10
+
+# Dragging a slider sends many changes; refreshes that they cause are at least this far apart.
+#refresh-gap-ms = 100
+
+# A pactl call that has not answered after this long is given up on.
+#command-timeout-seconds = 5

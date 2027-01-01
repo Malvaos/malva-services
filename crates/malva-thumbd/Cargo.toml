@@ -1,0 +1,22 @@
+[package]
+name = "malva-thumbd"
+description = "The Malva thumbnail service: makes and caches freedesktop.org thumbnails of pictures (PNG, JPEG, GIF, WebP) for the Files app and other programs."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "malva-thumbd"
+path = "src/main.rs"
+
+[dependencies]
+malva-core.workspace = true
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+png = "0.18"
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+
+[lints]
+workspace = true

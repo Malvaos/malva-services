@@ -1,0 +1,8 @@
+[Unit]
+Description=Malva session services
+Documentation=https://github.com/Malvaos/malva-services/blob/main/docs/SERVICES.md
+Wants=malva-settingsd.service malva-notifyd.service malva-alarmd.service malva-trashd.service malva-searchd.service malva-clipd.service malva-thumbd.service malva-powerd.service malva-netd.service malva-btd.service malva-audiod.service malva-displayd.service malva-mountd.service malva-idled.service malva-portald.service
+After=malva-settingsd.service
+
+[Install]
+WantedBy=default.target

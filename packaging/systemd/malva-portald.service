@@ -1,0 +1,32 @@
+[Unit]
+Description=Malva desktop portal backend (settings, stay awake, notifications, screenshots)
+Documentation=https://github.com/Malvaos/malva-services/blob/main/docs/SERVICES.md
+PartOf=malva-session.target
+Wants=malva-settingsd.service malva-notifyd.service
+After=malva-settingsd.service malva-notifyd.service graphical-session.target dbus.socket
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=notify
+ExecStart=@BINDIR@/malva-portald
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=1
+TimeoutStopSec=10
+
+# Sandboxing that works in a user manager without extra privileges. Mount-namespace options
+# (ProtectSystem, PrivateTmp, ...) are left to drop-ins/hardening.conf.example, because they need unprivileged user
+# namespaces, which not every kernel allows.
+# The permission dialog (`consent-command` in portald.conf) is a program with a window, which may need writable and executable
+# memory (software rendering), so MemoryDenyWriteExecute and the system call filter are left out.
+NoNewPrivileges=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=malva-session.target

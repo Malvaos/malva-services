@@ -1,0 +1,33 @@
+[Unit]
+Description=Malva file search index
+Documentation=https://github.com/Malvaos/malva-services/blob/main/docs/SERVICES.md
+PartOf=malva-session.target
+Wants=malva-settingsd.service
+After=malva-settingsd.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=notify
+ExecStart=@BINDIR@/malva-searchd
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=1
+TimeoutStopSec=10
+
+# Sandboxing that works in a user manager without extra privileges. Mount-namespace options
+# (ProtectSystem, PrivateTmp, ...) are left to drop-ins/hardening.conf.example, because they need unprivileged user
+# namespaces, which not every kernel allows.
+NoNewPrivileges=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077
+
+[Install]
+WantedBy=malva-session.target

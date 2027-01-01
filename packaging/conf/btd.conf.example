@@ -1,0 +1,19 @@
+# <config>/malva/btd.conf: Bluetooth, on BlueZ. Everything is optional; these are the defaults.
+
+# Pairing questions and "connected" messages go to the panel through this socket (default: <runtime>/malva/panel.sock).
+#panel-socket = /run/user/1000/malva/panel.sock
+
+# How often BlueZ is asked again, in case a signal was missed.
+#poll-seconds = 10
+
+# Devices report their signal strength all the time while scanning; refreshes that signals cause are at least this far apart.
+#refresh-gap-ms = 300
+
+# Scanning stops by itself after this long.
+#scan-timeout-seconds = 120
+
+# A pairing question (PIN, passkey, yes/no) that nobody has answered after this long is refused.
+#prompt-timeout-seconds = 60
+
+# Only for tests: a bus other than the system bus.
+#bus-address = unix:path=/run/dbus/system_bus_socket

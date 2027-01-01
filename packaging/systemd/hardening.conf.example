@@ -1,0 +1,20 @@
+# Optional extra sandboxing. Copy to ~/.config/systemd/user/malva-NAME.service.d/hardening.conf (any or all services) and
+# run `systemctl --user daemon-reload && systemctl --user restart malva-NAME`.
+#
+# These need the user manager to be allowed to make mount namespaces (unprivileged user namespaces). If a service then fails
+# with "status=226/NAMESPACE", delete the drop-in: the kernel does not allow it.
+#
+# Each service writes only to its own folders; the paths below are for all of them, narrow them per service if you like
+# (settingsd: ~/.config/malva; alarmd: ~/.local/share/malva-clock ~/.local/share/malva-calendar and ~/.local/state;
+#  trashd: ~/.local/share/Trash and the folders you trash from; clipd/searchd: ~/.local/state, ~/.cache; thumbd: ~/.cache/thumbnails).
+[Service]
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+PrivateDevices=yes
+# searchd and trashd must see your files; the others only need their own folders, so for them add
+# ProtectHome=tmpfs and BindPaths= for the folders above.
+ReadWritePaths=%h %t

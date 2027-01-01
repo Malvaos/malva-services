@@ -1,0 +1,19 @@
+# <config>/malva/displayd.conf: screen brightness, night light, screens and pointer settings. Everything is optional; these are
+# the defaults. The things a person changes (display.*, input.*) are settings, not options here (malvactl settings list display.).
+
+# Where the backlights are looked for.
+#sysfs-root = /sys
+
+# The compositor's control socket and event socket (default: <runtime>/malva/compositor.ctl and compositor.ipc).
+#compositor-socket = /run/user/1000/malva/compositor.ctl
+#compositor-ipc = /run/user/1000/malva/compositor.ipc
+
+# How often everything is read again, in case a change was missed.
+#poll-seconds = 3
+#refresh-gap-ms = 200
+
+# A compositor command that has not answered after this long is given up on.
+#command-timeout-seconds = 2
+
+# Only for tests: a bus other than the system bus (logind).
+#bus-address = unix:path=/run/dbus/system_bus_socket

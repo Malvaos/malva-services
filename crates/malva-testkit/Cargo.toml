@@ -1,0 +1,15 @@
+[package]
+name = "malva-testkit"
+description = "Test support for the Malva services: start a real daemon in a private folder and stop it again. Not installed."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+malva-core.workspace = true
+libc.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

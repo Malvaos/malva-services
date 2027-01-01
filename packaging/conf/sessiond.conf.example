@@ -1,0 +1,23 @@
+# <config>/malva/sessiond.conf: the session supervisor, for systems without systemd (with systemd use the units and do not
+# run this). Everything is optional; these are the defaults.
+
+# Where the malva-* programs are (repeated). After these, the folder of malva-sessiond itself and then PATH are tried.
+#bin-dir = /usr/local/bin
+# Look only in the bin-dir folders (not next to malva-sessiond, not in PATH).
+#strict-bin-dirs = false
+
+# Services not to start (settingsd notifyd alarmd trashd searchd clipd thumbd powerd netd btd audiod displayd mountd idled portald).
+#disable = searchd
+#disable = thumbd
+
+# Extra command-line arguments for one service, split on spaces.
+#arg.searchd = --verbose
+
+# A service that has not said it is ready after this long is treated as running, so the ones after it can start.
+#start-timeout = 10
+
+# Seconds between SIGTERM and SIGKILL when stopping a service.
+#stop-timeout = 5
+
+# More than this many deaths within a minute and the service is given up on (malvactl session start NAME tries again).
+#max-restarts = 5

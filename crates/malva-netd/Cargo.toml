@@ -1,0 +1,22 @@
+[package]
+name = "malva-netd"
+description = "The Malva network service: Wi-Fi and Ethernet state, scanning, joining and forgetting networks, airplane mode, through NetworkManager."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "malva-netd"
+path = "src/main.rs"
+
+[dependencies]
+malva-core.workspace = true
+malva-bus.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+malva-fakes.workspace = true
+
+[lints]
+workspace = true

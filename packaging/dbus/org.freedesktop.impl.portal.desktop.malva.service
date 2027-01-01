@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.malva
+Exec=@BINDIR@/malva-portald
+SystemdService=malva-portald.service

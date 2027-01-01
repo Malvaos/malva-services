@@ -1,0 +1,30 @@
+# <config>/malva/portald.conf: the desktop portal backend (appearance settings, stay-awake requests, notifications and
+# screenshots for apps, through xdg-desktop-portal). Everything is optional; these are the defaults.
+
+# Screenshots: allow, ask or deny. "Host" apps are those outside a sandbox (they have no app id); sandboxed ones (Flatpak) have one.
+#screenshot-host-apps = allow
+#screenshot-sandboxed-apps = ask
+
+# "ask" runs this program as `<command> screenshot <app id>`; its exit status 0 means yes, 1 means no, anything else is a failure
+# and the app is refused. The command is split on spaces and run without a shell. With none, sandboxed apps are refused.
+#consent-command = /usr/local/bin/malva-portal-ask
+# The question is dropped (and refused) after this long.
+#consent-timeout-seconds = 60
+
+# Where screenshots are saved (default: Pictures/Screenshots, in the folder named by XDG_PICTURES_DIR).
+#screenshot-dir = /home/you/Pictures/Screenshots
+
+# The compositor's control socket, used for the picture (default: <runtime>/malva/compositor.ctl).
+#compositor-socket = /run/user/1000/malva/compositor.ctl
+
+# While an app watches for "the screen is locked" this is how often the compositor is asked.
+#monitor-poll-ms = 1000
+
+# Limits: all stay-awake requests, those of one app, and screen-state monitors.
+#max-inhibits = 128
+#max-inhibits-per-app = 32
+#max-monitors = 32
+
+# Only for tests: the system bus (logind) and the session bus.
+#bus-address = unix:path=/run/dbus/system_bus_socket
+#session-bus-address = unix:path=/run/user/1000/bus

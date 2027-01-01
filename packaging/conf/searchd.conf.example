@@ -1,0 +1,23 @@
+# <config>/malva/searchd.conf: the file-name index. Everything is optional; these are the defaults.
+# A change needs `systemctl --user restart malva-searchd` (the privacy.search-index setting works at once).
+
+# Where to look (repeat the line for more folders). Default: your home folder.
+#root = /home/you
+#root = /mnt/data
+
+# What to leave out: a plain name matches anywhere, *.o patterns work, an absolute folder skips that folder.
+#exclude = node_modules
+#exclude = target
+#exclude = *.tmp
+#exclude = /home/you/.cache
+#include-hidden = false
+
+# Stop adding after this many files and folders.
+#max-items = 2000000
+
+# How often changed folders are looked at again, and how often everything is.
+#refresh-seconds = 30
+#full-rescan-minutes = 60
+
+# Where the saved index lives (default: /home/you/.cache/malva/searchd.index).
+#index-file = /home/you/.cache/malva/searchd.index

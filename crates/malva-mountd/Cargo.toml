@@ -1,0 +1,24 @@
+[package]
+name = "malva-mountd"
+description = "The Malva disks service: lists drives and volumes (UDisks2), mounts and ejects them, mounts removable drives when they are plugged in, and says when one can be removed or was pulled out without ejecting."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "malva-mountd"
+path = "src/main.rs"
+
+[dependencies]
+malva-core.workspace = true
+malva-bus.workspace = true
+zbus.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+malva-fakes.workspace = true
+malva-settingsd = { path = "../malva-settingsd" }
+
+[lints]
+workspace = true

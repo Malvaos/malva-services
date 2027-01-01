@@ -1,0 +1,31 @@
+[Unit]
+Description=Malva idle service (dim, blank, lock, sleep)
+Documentation=https://github.com/Malvaos/malva-services/blob/main/docs/SERVICES.md
+PartOf=malva-session.target
+Wants=malva-settingsd.service malva-displayd.service malva-powerd.service
+After=malva-settingsd.service malva-displayd.service malva-powerd.service graphical-session.target dbus.socket
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=notify
+ExecStart=@BINDIR@/malva-idled
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=1
+TimeoutStopSec=10
+
+# Sandboxing that works in a user manager without extra privileges. Mount-namespace options
+# (ProtectSystem, PrivateTmp, ...) are left to drop-ins/hardening.conf.example, because they need unprivileged user
+# namespaces, which not every kernel allows.
+# This service starts the lock screen (malva-lock), which checks the password through PAM. PAM runs a setuid helper
+# (unix_chkpwd) and its modules may open any kind of socket, so NoNewPrivileges, RestrictAddressFamilies, MemoryDenyWriteExecute
+# and the system call filter are deliberately NOT set here, and they would be inherited by the lock screen.
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+UMask=0077
+
+[Install]
+WantedBy=malva-session.target

@@ -1,0 +1,29 @@
+[package]
+name = "malva-portald"
+description = "The Malva desktop portal backend (org.freedesktop.impl.portal.desktop.malva): appearance settings, stay-awake requests, notifications and screenshots for sandboxed and native apps."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "malva-portald"
+path = "src/main.rs"
+
+[dependencies]
+malva-core.workspace = true
+malva-bus.workspace = true
+malva-comp.workspace = true
+zbus.workspace = true
+async-io = "2"
+libc.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+malva-fakes.workspace = true
+malva-settingsd = { path = "../malva-settingsd" }
+malva-notifyd = { path = "../malva-notifyd" }
+
+[lints]
+workspace = true

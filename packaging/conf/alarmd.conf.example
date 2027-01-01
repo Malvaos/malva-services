@@ -1,0 +1,34 @@
+# <config>/malva/alarmd.conf: the alarm and reminder service. Everything is optional; these are the defaults.
+# SIGHUP re-reads the switches, grace-seconds, missed-hours and the ring settings; the folders, panel-socket and
+# poll-seconds need a restart.
+
+# Where the Clock and Calendar keep their files (default: <data>/malva-clock and <data>/malva-calendar).
+#clock-dir = /home/you/.local/share/malva-clock
+#calendar-dir = /home/you/.local/share/malva-calendar
+#panel-socket = /run/user/1000/malva/notify.sock
+
+# What to handle.
+#clock-alarms = true
+#clock-timers = true
+#calendar-reminders = true
+
+# An alarm more than grace-seconds late (the computer was asleep or off) is reported as "Missed alarm" instead of ringing, if
+# it was due within the last missed-hours.
+#grace-seconds = 300
+#missed-hours = 12
+
+# The Clock app handles its own alarms while it is open; this is the program name that means "it is open".
+#clock-program = malva-clock
+
+# Switch a one-time alarm off in the Clock's file after it rang, as the Clock itself does.
+#update-clock-files = true
+
+# Never send more than this many notifications in one go (after a long sleep).
+#max-burst = 8
+
+# How often to look at the files at the latest (it sleeps until the next alarm otherwise).
+#poll-seconds = 30
+
+# A sound for alarms: a program and its arguments; {sound} becomes the setting sound.alarm-sound.
+#ring-command = paplay {sound}
+#ring-seconds = 30

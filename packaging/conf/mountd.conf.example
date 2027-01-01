@@ -1,0 +1,14 @@
+# <config>/malva/mountd.conf: USB drives and memory cards, on UDisks2. Everything is optional; these are the defaults.
+# Whether a drive is mounted when it is plugged in is the setting media.automount (malvactl settings set media.automount off).
+
+# "Mounted at /run/media/you/NAME" and "safe to remove" go to the panel through this socket (default: <runtime>/malva/panel.sock).
+#panel-socket = /run/user/1000/malva/panel.sock
+
+# How often UDisks2 is asked again, in case a signal was missed.
+#poll-seconds = 30
+
+# Plugging in a card makes many signals; refreshes that they cause are at least this far apart.
+#refresh-gap-ms = 200
+
+# Only for tests: a bus other than the system bus.
+#bus-address = unix:path=/run/dbus/system_bus_socket

@@ -1,0 +1,18 @@
+# <config>/malva/powerd.conf: battery, lid, sleep and power modes. Everything is optional; these are the defaults.
+# What happens when the lid closes, at a low battery and so on is set with the settings power.* (malvactl settings list power.).
+
+# Warnings go to the panel through this socket (default: <runtime>/malva/panel.sock).
+#panel-socket = /run/user/1000/malva/panel.sock
+
+# How often UPower and logind are asked again, in case a signal was missed.
+#poll-seconds = 30
+
+# true: powerd takes the lid switch from logind and does what the settings power.lid-close-action (on battery) and
+# power.lid-close-action-ac (on mains) say. false: logind keeps the lid and its own rules apply.
+#handle-lid = true
+
+# Before sleeping, the screen is locked (malva-idled) and this long is given for it to come up, in milliseconds.
+#lock-wait-ms = 3000
+
+# Only for tests: a bus other than the system bus.
+#bus-address = unix:path=/run/dbus/system_bus_socket

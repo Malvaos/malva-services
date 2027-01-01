@@ -1,0 +1,23 @@
+# <config>/malva/idled.conf: dim, blank, lock and sleep when nobody is there. Everything is optional; these are the defaults.
+# How long each step takes is set with the settings session.idle-* and power.* (malvactl settings list session.idle).
+
+# The lock screen program (a whole command, split on spaces, run without a shell). It has to lock the session and stay until the
+# password is right.
+#lock-command = malva-lock
+
+# `malvactl lock` answers when the compositor says the session is locked, or after this long with an error.
+#lock-wait-seconds = 5
+
+# The compositor's control socket (default: <runtime>/malva/compositor.ctl).
+#compositor-socket = /run/user/1000/malva/compositor.ctl
+
+# How often the compositor is asked how long nobody has touched anything, and the shortest time between two looks.
+#poll-seconds = 1
+#refresh-gap-ms = 100
+
+# A command to displayd, powerd or the compositor that has not answered after this long is given up on.
+#command-timeout-seconds = 2
+
+# Only for tests: buses other than the system bus and the session bus.
+#bus-address = unix:path=/run/dbus/system_bus_socket
+#session-bus-address = unix:path=/run/user/1000/bus

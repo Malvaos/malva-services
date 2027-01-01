@@ -1,0 +1,19 @@
+[package]
+name = "malva-fakes"
+description = "Fake NetworkManager, BlueZ, UPower, logind, UDisks2 and power-profiles-daemon services, a fake /sys and a fake compositor control socket for the tests (never shipped)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+malva-bus.workspace = true
+zbus = { workspace = true }
+serde.workspace = true
+serde_json.workspace = true
+async-io = "2"
+async-channel = "2"
+futures-lite = "2"
+
+[lints]
+workspace = true

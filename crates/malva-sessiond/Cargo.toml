@@ -1,0 +1,28 @@
+[package]
+name = "malva-sessiond"
+description = "The Malva session supervisor: starts the Malva services in order, restarts them when they crash, and stops them cleanly. For systems without systemd (with systemd, use the units)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "malva-sessiond"
+path = "src/main.rs"
+
+# A stand-in service for the tests (it behaves as its test file says). Not for use.
+[[bin]]
+name = "malva-sessiond-fakesvc"
+path = "src/fakesvc.rs"
+test = false
+doc = false
+
+[dependencies]
+malva-core.workspace = true
+libc.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+
+[lints]
+workspace = true

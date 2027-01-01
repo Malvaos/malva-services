@@ -1,0 +1,21 @@
+[package]
+name = "malva-trashd"
+description = "The Malva trash service: a freedesktop home trash with restore, empty and automatic purge by age and size."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "malva-trashd"
+path = "src/main.rs"
+
+[dependencies]
+malva-core.workspace = true
+libc.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+
+[lints]
+workspace = true

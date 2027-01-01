@@ -1,0 +1,23 @@
+[package]
+name = "malva-powerd"
+description = "The Malva power service: battery and mains state, power profiles, lid and low-battery actions, suspend and shutdown, through UPower, power-profiles-daemon and logind."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "malva-powerd"
+path = "src/main.rs"
+
+[dependencies]
+malva-core.workspace = true
+malva-bus.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+malva-fakes.workspace = true
+malva-settingsd = { path = "../malva-settingsd" }
+
+[lints]
+workspace = true

@@ -1,0 +1,20 @@
+[package]
+name = "malva-settingsd"
+description = "The Malva settings service: one place for theme, accessibility, locale and power choices, with change notifications."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "malva-settingsd"
+path = "src/main.rs"
+
+[dependencies]
+malva-core.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+malva-testkit.workspace = true
+
+[lints]
+workspace = true
